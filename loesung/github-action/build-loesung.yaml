@@ -18,6 +18,8 @@ jobs:
       - name: Compile, build and push
         run: |
           mvn package
-          docker build --tag ghcr.io/jny-gk/pet-clinic:latest -f Dockerfile .
-          docker login --username jny-gk --password $GITHUB_ACCESSTOKEN ghcr.io
-          docker push ghcr.io/jny-gk/pet-clinic:latest
+          docker build --tag ghcr.io/<<GH_Username>>/pet-clinic:latest -f Dockerfile .
+          # For multi-arch builds, you can use the following command instead of the above docker build command:
+          # docker buildx build --platform linux/amd64,linux/arm64 -t ghcr.io/<<GH_Username>>/petclinic:latest --push .
+          docker login --username <<GH_Username>> --password $GITHUB_ACCESSTOKEN ghcr.io
+          docker push ghcr.io/<<GH_Username>>/pet-clinic:latest
