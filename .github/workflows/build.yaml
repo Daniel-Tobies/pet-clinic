@@ -4,7 +4,7 @@ env:
   #### An dieser Stelle müssen eure persönlichen Umgebungsvariablen eingetragen werden
   # Tipp: Die Token/der API-Key werden als Secrets in den Repository-Settings eingetragen und hier referenziert.
   # Test
-  GITHUB_ACCESSTOKEN: ${{ secrets.GITHUB_ACCESSTOKEN }}
+  GITHUB_ACCESSTOKEN: ${{ secrets.GHCR_TOKEN }}
 jobs:
   compile:
     name: Compile
@@ -21,3 +21,12 @@ jobs:
         run: |
           #### AUFGABE COMPILE, DOCKER BUILD UND PUSH
             # hier ist Platz für maven package und docker build
+
+      - name: Log in to GitHub Container Registry
+        run: echo "${{ secrets.CR_PAT }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+      - name: Build Docker image
+        run: docker build -t ghcr.io/${{ github.repository_owner }}/pet-clinic:latest .
+
+      - name: Push Docker image to GHCR
+        run: docker push ghcr.io/${{ github.repository_owner }}/pet-clinic:latest
