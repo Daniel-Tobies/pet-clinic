@@ -1,26 +1,26 @@
 ### Hier wird der Namespace der Anwendung erstellt
 apiVersion: v1
-kind:
+kind: Namespace
 metadata:
-  name:
+  name: pet-clinic
 
 ---
 ### Hier wird das Deployment der Anwendung erstellt
 apiVersion: apps/v1
-kind:
+kind: Deployment
 metadata:
-  name: petclinic-deployment
-  namespace:
+  name: pet-clinic-deployment
+  namespace: pet-clinic
 spec:
   ### Hier wird spezifiert, wie viele Replikate der Anwendung erstellt werden sollen
-  replicas:
+  replicas: 1
   selector:
     matchLabels:
-      app: petclinic
+      app: pet-clinic
   template:
     metadata:
       labels:
-        app: petclinic
+        app: pet-clinic
     spec:
       containers:
         ### Hier wird spezifiert, wie der Container heißen soll und welches Image verwendet wird
@@ -29,14 +29,16 @@ spec:
 ---
 ### Hier wird der Service der Anwendung erstellt
 apiVersion: v1
-kind:
+kind: Service
 metadata:
-  name: petclinic-service
-  namespace:
+  name: pet-clinic-service
+  namespace: pet-clinic
 spec:
   type: NodePort
   selector:
-    app: petclinic
+    app: pet-clinic
   ports:
     ### Hier werden die Ports der Anwendung definiert. Es müssen port, targetport und nodeport definiert werden.
-    -
+    - port: 8080
+      targetPort: 8080
+      nodePort: 30001
