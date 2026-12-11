@@ -23,7 +23,7 @@ It demos an end-to-end workflow which:
 - Logs in to an OpenShift cluster
 - Creates a Deployment, Service and Route to start a container and expose it to the internet
 - Checks that the app is running successfully
-- Tears down the test resources
+- Tears down the test ressources
 
 This workflow runs on GitHub's Ubuntu runners, which come with `oc` 4.6.0 pre-installed.
 
