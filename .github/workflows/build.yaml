@@ -23,7 +23,11 @@ jobs:
             # hier ist Platz für maven package und docker build
 
       - name: Log in to GitHub Container Registry
-        run: echo "${{ secrets.CR_PAT }}" | docker login ghcr.io -u ${{ github.actor }} --${{ secrets.GHCR_TOKEN }}-stdin
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.DEIN_SECRET_NAME }}
 
       - name: Build Docker image
         run: docker build -t ghcr.io/${{ github.repository_owner }}/pet-clinic:latest .
