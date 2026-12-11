@@ -1,26 +1,21 @@
 name: Docker Build and Release
 on: [ push ]
+
 env:
-  #### An dieser Stelle müssen eure persönlichen Umgebungsvariablen eingetragen werden
-  # Tipp: Die Token/der API-Key werden als Secrets in den Repository-Settings eingetragen und hier referenziert.
-  # Test
   GITHUB_ACCESSTOKEN: ${{ secrets.GHCR_TOKEN }}
+
 jobs:
   compile:
     name: Compile
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
+
       - name: Setup Java
-        uses: actions/setup-java@v2
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 11
-
-      - name: Compile, build and push
-        run: |
-          #### AUFGABE COMPILE, DOCKER BUILD UND PUSH
-            # hier ist Platz für maven package und docker build
 
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@v3
@@ -29,8 +24,15 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GHCR_TOKEN }}
 
-      - name: Build Docker image
-        run: docker build -t ghcr.io/${{ github.repository_owner }}/pet-clinic:latest .
+      - name: Compile, build and push
+        run: |
+          # 1. Java-Anwendung bauen (erzeugt die .jar für das Dockerfile)
+          mvn package -DskipTests
+          
+          # 2. Username in Kleinbuchstaben umwandeln
+          OWNER_LOWER=${GITHUB_REPOSITORY_OWNER,,}
+          
+          # 3. Docker Image bauen & pushen
+          docker build -t ghcr.io/$OWNER_LOWER/pet-clinic:latest .
+          docker push ghcr.io/$OWNER_LOWER/pet-clinic:latest
 
-      - name: Push Docker image to GHCR
-        run: docker push ghcr.io/${{ github.repository_owner }}/pet-clinic:latest
